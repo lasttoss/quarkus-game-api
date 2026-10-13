@@ -10,11 +10,11 @@ help: ## Show this help
 keys: ## Generate the development RSA key pair the JWT layer needs
 	./scripts/gen-dev-keys.sh certs
 
-up: ## Start postgres + redis + the api (generates dev keys first)
+up: ## Start postgres + redis + the api (generates dev keys; Docker builds the image)
 	@$(MAKE) --no-print-directory keys
 	$(COMPOSE) up -d --build
-	@echo "api     : http://localhost:$${GRPC_PORT:-8081}grpc :9090"
-	@echo "swagger : http://localhost:$${GRPC_PORT:-8081}/swagger-ui.html"
+	@echo "grpc    : localhost:$${GRPC_PORT:-19090}"
+	@echo "mapped  : localhost:$${GRPC_PORT:-19090}/swagger-ui.html (if http is enabled)"
 
 down: ## Stop the stack
 	$(COMPOSE) down

@@ -45,7 +45,7 @@ The table lives in `constants/GameOpCode.java`.
 ```bash
 git clone https://github.com/lasttoss/quarkus-game-api.git
 cd quarkus-game-api
-make up          # dev keys + postgres + redis + the gRPC service on :9090
+make up          # dev keys + postgres + redis + the gRPC service on :19090 (host side; the service itself listens on 9090)
 ```
 
 Calling it: any gRPC client generated from `src/main/proto/game.proto` works. For a quick check
@@ -53,7 +53,7 @@ from the shell:
 
 ```bash
 ./mvnw quarkus:dev            # needs postgres + redis + certs/ from make keys
-grpcurl -plaintext -d '{"opcode":0,"payload":"{}"}' localhost:9090 game.api.GameGrpc/sendData
+grpcurl -plaintext -d '{"opcode":0,"payload":"{}"}' localhost:19090 game.api.GameGrpc/sendData
 ```
 
 ## Configuration
