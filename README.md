@@ -75,7 +75,7 @@ grpcurl -plaintext -d '{"opcode":0,"payload":"{}"}' localhost:19090 game.api.Gam
 
 ## Notes / limitations
 
-- No automated tests yet; CI builds the module (`./mvnw -B -DskipTests package`), which is what
+- 90 unit tests, 49.8% of lines (the table below); CI builds the module (`./mvnw -B -DskipTests package`), which is what
   would have caught all four problems above.
 - The gameplay rules in this service are the same shape as the ones I ran in production, but this
   is a clean-room extraction: no employer code, schema, asset or data is included.
