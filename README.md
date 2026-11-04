@@ -103,7 +103,8 @@ flowchart LR
   SV --> H["Hibernate"] --> PG[("PostgreSQL")]
   SV <--> RD[("Redis cache")]
   classDef gate fill:#eef5ef,stroke:#1a6b3c,stroke-width:2px;
-  class JI, SV gate;
+  class JI gate;
+  class SV gate;
 ```
 
 One RPC, and an opcode inside it, is the whole client-facing surface: 100 for the account, 200 for the plot
