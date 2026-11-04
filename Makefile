@@ -2,7 +2,7 @@ SHELL := /bin/bash
 COMPOSE ?= docker compose
 MVN ?= ./mvnw -B
 
-.PHONY: help keys up down logs build test package clean diagram chart guard
+.PHONY: help keys up down logs build test package clean diagram diagrams-check chart guard
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
@@ -45,6 +45,9 @@ chart:
 
 # The guard is a feature, so it gets a test: a chart that quietly installs with no credentials
 # is a chart whose pods crash loop and say nothing about why.
+diagrams-check: ## Parse every Mermaid diagram (a broken one only shows up as an error box on GitHub)
+	@cd tools/mermaid-check && npm ci --silent --no-audit --no-fund && node check.mjs
+
 guard:
 	@if helm template dev charts/game-api > /dev/null 2>&1; then \
 		echo "the chart rendered with no credentials: the guard is broken"; exit 1; \
