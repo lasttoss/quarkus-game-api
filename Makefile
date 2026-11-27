@@ -1,3 +1,7 @@
+.PHONY: verify
+verify:            ## preflight + test gate (chạy trước khi báo done)
+	@bash scripts/verify.sh
+
 SHELL := /bin/bash
 COMPOSE ?= docker compose
 MVN ?= ./mvnw -B
